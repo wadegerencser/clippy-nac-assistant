@@ -36,8 +36,8 @@ helpful tips — just like the original, but actually useful.
 ```bash
 git clone https://github.com/wadegerencser/clippy-nac-assistant && \
   cd clippy-nac-assistant && \
-  pip install -r requirements.txt && \
-  python clippy.py
+  pip3 install -r requirements.txt && \
+  python3 clippy.py
 ```
 
 ### Windows (PowerShell — one-liner)
