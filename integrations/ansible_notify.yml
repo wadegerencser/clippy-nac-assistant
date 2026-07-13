@@ -1,15 +1,12 @@
 ---
-# Clippy – Network as Code Assistant  |  Ansible integration
+# Clippy – Network as Code Assistant  |  Ansible demo playbook
 #
-# Drop this task snippet into any playbook to have Clippy announce the outcome
-# of your network automation runs.
+# Notifies Clippy at the start and end of a playbook run.
+# For a reusable role snippet, see integrations/roles/clippy_notify/tasks/main.yml
 #
-# Requirements: requests Python library on the Ansible control node
-#   pip install requests
-#
-# Variables (set in group_vars, extra-vars, or vars block):
-#   clippy_url  — base URL of Clippy API  (default: http://127.0.0.1:5151)
-#   clippy_on   — set to false to silence Clippy without removing tasks
+# Variables:
+#   clippy_url  — Clippy API base URL  (default: http://127.0.0.1:5151)
+#   clippy_on   — set to false to silence all Clippy tasks without removing them
 
 - name: Clippy – Network as Code Assistant demo
   hosts: localhost
@@ -21,7 +18,6 @@
 
   tasks:
 
-    # ── Announce playbook start ───────────────────────────────────────────────
     - name: Clippy – playbook starting
       uri:
         url: "{{ clippy_url }}/message"
@@ -34,12 +30,11 @@
       when: clippy_on | bool
       ignore_errors: true
 
-    # ── Your actual network tasks go here ─────────────────────────────────────
-    - name: Example – validate config (replace with real tasks)
+    # ── Replace this with your real network tasks ─────────────────────────────
+    - name: Example – validate config
       debug:
         msg: "Running network automation..."
 
-    # ── Announce success ──────────────────────────────────────────────────────
     - name: Clippy – playbook complete
       uri:
         url: "{{ clippy_url }}/message"
@@ -51,20 +46,3 @@
         status_code: [200]
       when: clippy_on | bool
       ignore_errors: true
-
----
-# ── Reusable role task (roles/clippy_notify/tasks/main.yml) ──────────────────
-# Include from any role: include_role: name=clippy_notify
-# Pass:  clippy_text: "Your message here"
-
-- name: Notify Clippy
-  uri:
-    url: "{{ clippy_url | default('http://127.0.0.1:5151') }}/message"
-    method: POST
-    body_format: json
-    body:
-      text: "{{ clippy_text }}"
-      duration: "{{ clippy_duration | default(7000) }}"
-    status_code: [200]
-  ignore_errors: true
-  when: "(clippy_on | default(true)) | bool"

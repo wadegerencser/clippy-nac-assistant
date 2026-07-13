@@ -1,0 +1,16 @@
+.git/
+.gitignore
+terraform/
+docs/
+integrations/
+*.md
+*.ps1
+install.sh
+*.tfvars
+config.yaml
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+.DS_Store

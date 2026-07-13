@@ -5,16 +5,38 @@ __pycache__/
 .venv/
 venv/
 env/
+dist/
+build/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Terraform
 terraform/.terraform/
 terraform/.terraform.lock.hcl
 terraform/*.tfstate
 terraform/*.tfstate.backup
-terraform/terraform.tfvars
+terraform/*.tfvars
+
+# User config — copy config.example.yaml to config.yaml and customize
+config.yaml
 
 # macOS
 .DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # Logs
 *.log

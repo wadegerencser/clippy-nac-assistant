@@ -2,18 +2,24 @@
 """
 NETCONF → Clippy notifier
 
-Connects to a network device via NETCONF (ncclient), subscribes to
-event notifications or polls operational state, and forwards interesting
-events to the Clippy API.
+Connects to a Cisco IOS-XE device via NETCONF (ncclient), polls interface
+operational state every N seconds, and POSTs state-change events to the
+Clippy API.
+
+Requires: pip install -r requirements-netconf.txt
 
 Usage:
     python netconf_notify.py \
         --host 192.168.1.1 \
         --user admin \
-        --password secret \
         --clippy http://127.0.0.1:5151
 
-Supported platforms: Cisco IOS-XE, IOS-XR, NX-OS (YANG-capable)
+    NOTE: omit --password to be prompted securely; do not pass credentials
+    on the command line on shared hosts (visible in process list).
+
+    WARNING: hostkey_verify is disabled — use only on trusted lab networks.
+
+Supported platform: Cisco IOS-XE (YANG model Cisco-IOS-XE-interfaces-oper)
 """
 
 import argparse
@@ -35,14 +41,6 @@ INTF_FILTER = """
 </interfaces>
 """
 
-# Poll BGP summary (IOS-XE Cisco-IOS-XE-bgp-oper)
-BGP_FILTER = """
-<bgp-state-data xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-oper">
-  <neighbors/>
-</bgp-state-data>
-"""
-
-
 def _clippy_say(base_url: str, text: str, duration_ms: int = 8000) -> None:
     try:
         r = requests.post(
@@ -58,7 +56,6 @@ def _clippy_say(base_url: str, text: str, duration_ms: int = 8000) -> None:
 
 def _parse_intf_state(xml_str: str) -> list[dict]:
     root = ET.fromstring(xml_str)
-    ns = {"oc": "http://cisco.com/ns/yang/Cisco-IOS-XE-interfaces-oper"}
     results = []
     for intf in root.iter("{http://cisco.com/ns/yang/Cisco-IOS-XE-interfaces-oper}interface"):
         name = intf.findtext("{http://cisco.com/ns/yang/Cisco-IOS-XE-interfaces-oper}name", "?")

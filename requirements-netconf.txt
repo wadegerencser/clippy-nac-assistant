@@ -1,0 +1,11 @@
+# NETCONF integration dependencies
+# Install only if you use integrations/netconf_notify.py
+#
+#   pip install -r requirements-netconf.txt
+#
+# System requirements on Linux/macOS:
+#   Ubuntu/Debian: sudo apt-get install libxml2-dev libxslt1-dev gcc
+#   macOS:         brew install libxml2 libxslt
+# Windows: binary wheels available for most Python 3.x versions via pip
+
+ncclient>=0.6.15

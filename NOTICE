@@ -1,0 +1,23 @@
+Clippy – Network as Code Assistant
+Copyright (c) 2025 Wade Gerencser
+Licensed under the MIT License (see LICENSE).
+
+---
+
+This project uses or references the following third-party works:
+
+1. clippyjs (https://github.com/pi0/clippyjs)
+   Used in docs/index.html (GitHub Pages landing page).
+   The clippyjs library includes animated sprite assets originally created by
+   Microsoft Corporation for Microsoft Office. These assets are used here
+   for educational, nostalgic, and non-commercial purposes under fair use /
+   community-accepted practice as widely distributed in the open-source
+   clippyjs project. "Clippy" and related Office Assistant characters are
+   trademarks of Microsoft Corporation.
+
+2. Flask (https://flask.palletsprojects.com)
+   Copyright (c) 2010 Pallets. BSD-3-Clause License.
+
+3. ncclient (https://github.com/ncclient/ncclient)
+   Copyright (c) the ncclient contributors. Apache License 2.0.
+   (optional dependency — install requirements-netconf.txt to use)

@@ -1,0 +1,33 @@
+# Clippy – Network as Code Assistant
+# Example configuration — copy this file to config.yaml and customize.
+#
+#   cp config.example.yaml config.yaml
+#
+# config.yaml is gitignored so your webhook tokens and local settings
+# will never be committed to the repository.
+
+api:
+  host: "127.0.0.1"   # Use 0.0.0.0 to accept connections from other hosts
+  port: 5151           # Override with CLIPPY_PORT env var
+
+display:
+  position: "bottom-right"   # bottom-right | bottom-left | top-right | top-left
+  always_on_top: true
+  alpha: 0.97                # Window opacity 0.0–1.0 (desktop mode only)
+
+behavior:
+  default_duration_ms: 7000  # How long speech bubbles stay visible
+  idle_tips: true            # Show random network tips when quiet
+
+webhooks:
+  # POST {"text": "..."} to these URLs whenever Clippy says something.
+  # Useful for forwarding alerts to Slack, Teams, or a custom endpoint.
+  # WARNING: do not commit real tokens to version control.
+  forward_to: []
+  # Examples:
+  # - "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+  # - "https://your-server.example.com/clippy-webhook"
+
+logging:
+  level: "INFO"    # DEBUG | INFO | WARNING | ERROR
+  file: ""         # Leave empty to log to stdout only

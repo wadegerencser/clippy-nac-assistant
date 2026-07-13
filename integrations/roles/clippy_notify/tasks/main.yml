@@ -1,0 +1,29 @@
+---
+# Clippy – Network as Code Assistant  |  Reusable Ansible role
+#
+# Use this role to notify Clippy from any playbook:
+#
+#   - include_role:
+#       name: clippy_notify
+#     vars:
+#       clippy_text: "Router r1 config deployed successfully!"
+#       clippy_duration: 8000   # optional, default 7000 ms
+#
+# Required vars:
+#   clippy_text     — message to display
+# Optional vars:
+#   clippy_url      — Clippy API base URL  (default: http://127.0.0.1:5151)
+#   clippy_duration — display duration in ms (default: 7000)
+#   clippy_on       — set to false to disable without removing role calls
+
+- name: Notify Clippy
+  uri:
+    url: "{{ clippy_url | default('http://127.0.0.1:5151') }}/message"
+    method: POST
+    body_format: json
+    body:
+      text: "{{ clippy_text }}"
+      duration: "{{ clippy_duration | default(7000) }}"
+    status_code: [200]
+  ignore_errors: true
+  when: "(clippy_on | default(true)) | bool"
