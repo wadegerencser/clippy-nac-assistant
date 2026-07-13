@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📎 Clippy – Network as Code Assistant</title>
+
+  <!-- Clippy.js — original Microsoft Office animations via open-source recreation -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/pi0/clippyjs@master/src/clippy.css">
+  <script src="https://cdn.jsdelivr.net/gh/pi0/clippyjs@master/src/clippy.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #0d2137 100%);
+      color: #ccd6f6;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: #64ffda;
+      letter-spacing: -0.5px;
+    }
+
+    header p.tagline {
+      margin-top: 12px;
+      font-size: 1.15rem;
+      color: #8892b0;
+      font-style: italic;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .badges img { height: 20px; }
+
+    /* ── Demo stage ── */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    #clippy-stage {
+      position: relative;
+      width: 200px;
+      height: 220px;
+      margin: 0 auto;
+    }
+
+    /* ── API demo ── */
+    .demo-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(100,255,218,0.15);
+      border-radius: 12px;
+      padding: 28px 32px;
+      max-width: 580px;
+      width: 100%;
+      margin-top: 32px;
+    }
+
+    .demo-box h2 {
+      font-size: 1.1rem;
+      color: #64ffda;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(100,255,218,0.3);
+      background: rgba(0,0,0,0.3);
+      color: #ccd6f6;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: #64ffda;
+    }
+
+    .input-row button,
+    .btn {
+      padding: 10px 20px;
+      background: #64ffda;
+      color: #0a192f;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .input-row button:hover, .btn:hover { background: #4fd9b8; }
+
+    .quick-tips {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      background: rgba(100,255,218,0.08);
+      border: 1px solid rgba(100,255,218,0.2);
+      border-radius: 20px;
+      font-size: 0.82rem;
+      color: #8892b0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip:hover {
+      background: rgba(100,255,218,0.18);
+      color: #ccd6f6;
+    }
+
+    /* ── Features ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 24px 60px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(100,255,218,0.1);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .feature-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 1rem; color: #e6f1ff; margin-bottom: 6px; }
+    .feature-card p  { font-size: 0.88rem; color: #8892b0; line-height: 1.5; }
+
+    /* ── Quick start ── */
+    .quick-start {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .quick-start h2 {
+      color: #64ffda;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .code-block {
+      background: #020c1b;
+      border: 1px solid rgba(100,255,218,0.15);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .code-block .label {
+      font-size: 0.75rem;
+      color: #64ffda;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .code-block code {
+      font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #a8d8b9;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: block;
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(100,255,218,0.1);
+      border: 1px solid rgba(100,255,218,0.25);
+      color: #64ffda;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(100,255,218,0.2); }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    footer a { color: #64ffda; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    #status-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #64ffda;
+      min-height: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📎 Clippy – Network as Code</h1>
+  <p class="tagline">"It looks like you're configuring a network! Would you like a template?"</p>
+  <div class="badges">
+    <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="python">
+    <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
+    <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey" alt="platform">
+    <img src="https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white" alt="docker">
+  </div>
+</header>
+
+<!-- ── Clippy lives here ─────────────────────────────────────────────────── -->
+<div class="stage">
+  <div id="clippy-stage"></div>
+
+  <div class="demo-box">
+    <h2>Live Demo — Make Clippy Say Something</h2>
+    <div class="input-row">
+      <input id="msg-input" type="text"
+             placeholder="Type a message for Clippy…"
+             value="It looks like you're configuring a network!" />
+      <button onclick="sendMessage()">Say it!</button>
+    </div>
+    <div class="quick-tips">
+      <span class="chip" onclick="setMsg('BGP peer 10.0.0.1 is DOWN!')">BGP Alert</span>
+      <span class="chip" onclick="setMsg('Ansible playbook complete! All tasks succeeded.')">Ansible Done</span>
+      <span class="chip" onclick="setMsg('Terraform apply complete!\nEC2 instance created.')">Terraform</span>
+      <span class="chip" onclick="setMsg('NETCONF: Gi0/0 is now UP on router1')">NETCONF Event</span>
+      <span class="chip" onclick="setMsg('Don\\'t forget to commit your config to Git!')">Git Reminder</span>
+    </div>
+    <div id="status-msg"></div>
+  </div>
+</div>
+
+<!-- ── Features ─────────────────────────────────────────────────────────── -->
+<div class="features">
+  <div class="feature-card">
+    <div class="icon">🖥</div>
+    <h3>Desktop Widget</h3>
+    <p>Floating, always-on-top, draggable. Transparent background on macOS and Windows.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🔌</div>
+    <h3>REST API</h3>
+    <p>POST any message to <code>:5151/message</code>. Works from shell scripts, Python, or curl.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">📡</div>
+    <h3>NETCONF</h3>
+    <p>Monitor interface flaps and BGP state changes on any YANG-capable device in real time.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">⚙️</div>
+    <h3>Ansible + Terraform</h3>
+    <p>Built-in snippets notify Clippy after every deployment, apply, or playbook run.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🐳</div>
+    <h3>Docker Ready</h3>
+    <p>Headless API server mode for Linux and CI/CD pipelines. One-line Docker run included.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🔗</div>
+    <h3>Webhook Forwarding</h3>
+    <p>Forward every notification to Slack, Teams, or any HTTP endpoint via <code>config.yaml</code>.</p>
+  </div>
+</div>
+
+<!-- ── Quick start ───────────────────────────────────────────────────────── -->
+<div class="quick-start">
+  <h2>Quick Start</h2>
+
+  <div class="code-block">
+    <div class="label">macOS / Linux (desktop)</div>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <code>git clone https://github.com/wadegerencser/clippy-nac-assistant &amp;&amp; \
+  cd clippy-nac-assistant &amp;&amp; \
+  pip install -r requirements.txt &amp;&amp; \
+  python clippy.py</code>
+  </div>
+
+  <div class="code-block">
+    <div class="label">Docker (headless API server)</div>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <code>docker run -d -p 5151:5151 --name clippy ghcr.io/wadegerencser/clippy-nac-assistant</code>
+  </div>
+
+  <div class="code-block">
+    <div class="label">Send a message via curl</div>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <code>curl -X POST http://127.0.0.1:5151/message \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "BGP peer 10.0.0.1 is DOWN!", "duration": 10000}'</code>
+  </div>
+</div>
+
+<footer>
+  MIT License &nbsp;·&nbsp;
+  <a href="https://github.com/wadegerencser/clippy-nac-assistant">GitHub</a>
+  &nbsp;·&nbsp; Built by Wade Gerencser
+  <br><br>
+  <small>Clippy character animations © Microsoft. Used here for educational and nostalgic purposes.</small>
+</footer>
+
+<!-- ── Scripts ───────────────────────────────────────────────────────────── -->
+<script>
+  let clippyAgent = null;
+
+  // Load the real Clippy agent from clippyjs
+  clippy.load('Clippy', function(agent) {
+    clippyAgent = agent;
+
+    // Mount inside our stage div instead of body
+    const stage = document.getElementById('clippy-stage');
+    stage.appendChild(agent.el[0] || agent.el);
+
+    agent.show();
+    agent.animate();
+
+    // Greeting after a moment
+    setTimeout(function() {
+      agent.speak("It looks like you're building\na Network as Code project!\nWould you like help?");
+      agent.animate();
+    }, 1200);
+  });
+
+  function setMsg(text) {
+    document.getElementById('msg-input').value = text;
+  }
+
+  function sendMessage() {
+    var text = document.getElementById('msg-input').value.trim();
+    if (!text) return;
+    if (clippyAgent) {
+      clippyAgent.speak(text);
+      clippyAgent.animate();
+    }
+    var status = document.getElementById('status-msg');
+    status.textContent = 'Clippy is speaking! (Also try POSTing to your local :5151/message)';
+    setTimeout(function() { status.textContent = ''; }, 4000);
+  }
+
+  function copyCode(btn) {
+    var code = btn.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(function() {
+      btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = 'Copy'; }, 2000);
+    });
+  }
+
+  // Enter key sends message
+  document.getElementById('msg-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  clippy:
+    build: .
+    image: clippy-nac-assistant:latest
+    container_name: clippy
+    restart: unless-stopped
+    ports:
+      - "5151:5151"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - CLIPPY_PORT=5151
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5151/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - clippy-net
+
+networks:
+  clippy-net:
+    driver: bridge
